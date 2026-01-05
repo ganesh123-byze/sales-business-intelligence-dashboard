@@ -1,0 +1,28 @@
+import pandas as pd
+
+#Loading the dataset
+df = pd.read_csv("SuperStore_Sales_Dataset.csv")
+print(df.head())
+
+#Rename the bad column
+df.rename(columns={"Row ID+O6G3A1:R6" : "Row_ID"},inplace=True)
+print(df.columns)
+
+#Drop uncessary columns
+df.drop(columns=['ind1','ind2'],inplace=True)
+print(df.columns)
+
+#converts date
+df['Order Date'] = pd.to_datetime(df['Order Date'],dayfirst = True)
+df['Ship Date'] = pd.to_datetime(df['Ship Date'],dayfirst = True)
+print(df.dtypes)
+
+#handling the missing values
+df['Returns'] = df['Returns'].fillna('No')
+
+#Creating the New column
+df['Profit_Margin'] = (df['Profit'] / df['Sales']) * 100
+
+print(df.info())
+
+df.to_csv("superstore_cleaned.csv")
